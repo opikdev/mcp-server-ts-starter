@@ -8,7 +8,7 @@ Pushing a `vX.Y.Z` tag runs `.github/workflows/release.yml`. It runs `pnpm verif
 | npm package | The repo variable `NPM_PUBLISH` is `true` | Configure npm trusted publishing for this repo and the `release.yml` workflow |
 | MCP Registry | The repo variable `MCP_REGISTRY_PUBLISH` is `true` | npm publishing must work first, because the registry checks `mcpName` in the published package |
 
-The image is pushed with an SBOM, `mode=max` provenance, and a GitHub build provenance attestation. Verify one with `gh attestation verify oci://ghcr.io/<owner>/<name>:<version> --owner <owner>`.
+The image is pushed with an SBOM, `mode=max` provenance, and a GitHub build provenance attestation. Verify one with `gh attestation verify oci://ghcr.io/<owner>/<name>:<version> --owner <owner>`. Every Monday, the Security workflow scans the latest released image again. If it fails, update the base image and release a new version.
 
 ## Release
 
